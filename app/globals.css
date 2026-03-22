@@ -1,26 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 1. Import Premium Fonts (Hacker + Romantic + Script) */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    /* Buttery smooth scrolling */
+    scroll-behavior: smooth;
+    background-color: #030005; /* A much deeper, richer cinematic black */
+    color: #fff;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Apply the premium fonts */
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+
+  .font-mono {
+    font-family: "Space Mono", monospace;
+  }
+
+  /* ✨ New script font utility class ✨ */
+  .font-script {
+    font-family: "Dancing Script", cursive;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 2. THE PERFECT CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px; /* Slightly thicker and more precise */
+}
+
+::-webkit-scrollbar-track {
+  background: #030005; /* Blends into the rich dark theme */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a; /* Deep grey for contrast */
+  border-radius: 20px;
+  border: 2px solid #030005; /* Gives the scrollbar breathing room */
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899; /* Turns bright pink when she touches it! */
+}
+
+/* 3. ROMANTIC HIGHLIGHTING */
+/* When she highlights text, it turns pink instead of default blue */
+::selection {
+  background-color: #ec4899;
+  color: #ffffff;
+  text-shadow: none; /* Clearer highlighting */
+}
+::-moz-selection {
+  background-color: #ec4899;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* 4. APP-LIKE BEHAVIOR */
+/* Stops her from accidentally dragging the polaroids */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
